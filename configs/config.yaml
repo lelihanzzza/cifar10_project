@@ -1,0 +1,65 @@
+seed: 42
+
+data:
+  data_dir: "./dataset"
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+  val_ratio: 0.1
+  test_ratio: 0.1
+  # data_format: "auto"  # options: auto, torchvision, kaggle
+  augmentations:
+    random_crop: true
+    random_crop_padding: 4
+    random_horizontal_flip: true
+    color_jitter: true
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.02
+    random_rotation: true
+    rotation_degrees: 15
+    cutout: true
+    cutout_n_holes: 1
+    cutout_length: 16
+
+model:
+  model_name: "resnet18"        # options: baseline_cnn, resnet18
+  num_classes: 10
+  dropout: 0.3                  # for baseline_cnn
+  pretrained: true              # for resnet18
+  head_dropout: 0.2
+
+train:
+  num_epochs: 200
+  label_smoothing: 0.1
+  use_mixup: true
+  mixup_alpha: 0.2
+  grad_clip: 1.0
+  early_stopping_patience: 30
+
+  optimizer:
+    lr: 0.001
+    weight_decay: 0.0005
+
+  scheduler:
+    type: "cosine"
+    eta_min: 0.00001
+
+finetune:
+  freeze_backbone_epochs: 10
+
+eval:
+  use_tta: true
+  tta_runs: 8
+
+logging:
+  output_dir: "./outputs"
+  checkpoints_dir: "./outputs/checkpoints"
+  plots_dir: "./outputs/plots"
+  logs_dir: "./outputs/logs"
+
+analysis:
+  enable_gradcam: true
+  gradcam_num_images: 8
+
